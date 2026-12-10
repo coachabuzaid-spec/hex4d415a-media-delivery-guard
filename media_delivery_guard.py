@@ -67,3 +67,15 @@ def delivery_plan(source_name,category,name,digest,inventory):
 
 def verify_copy(expected,actual):
     return valid_digest(expected) and valid_digest(actual) and expected==actual
+
+def plan_batch(requests,inventory):
+    """Reserve proposed names in memory so same-batch collisions are visible."""
+    if not isinstance(requests,list) or not 1<=len(requests)<=100:raise ValueError("invalid requests")
+    if not isinstance(inventory,dict) or len(inventory)>9900:raise ValueError("invalid inventory")
+    known=dict(inventory);results=[]
+    for r in requests:
+        if not isinstance(r,dict) or set(r)!={"source_name","category","name","digest"}:raise ValueError("invalid request")
+        p=delivery_plan(r["source_name"],r["category"],r["name"],r["digest"],known)
+        if p["state"]=="new":known[p["name"]]=r["digest"]
+        results.append(p)
+    return {"plans":results,"conflicts":sum(p["state"]=="conflict" for p in results),"writes":0}

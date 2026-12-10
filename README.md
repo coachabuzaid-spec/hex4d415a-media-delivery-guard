@@ -26,3 +26,4 @@ Apache-2.0. See LICENSE and NOTICE.
 ## Commercial roadmap
 
 Autonomous Content Publisher: planned USD 39/month per workspace. The full commercial product is not released or offered for purchase. This library is free.
+## 0.2.0-beta.1: plan_batch reserves proposed names in memory and detects same-batch reuse and collisions. No filesystem writes, locks, actual digest computation or publication.
