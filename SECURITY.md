@@ -1,0 +1,2 @@
+# Security
+Treat this as a metadata helper, not a filesystem, authorization or publication boundary. Verify trusted sources, permissions, actual contents and destination atomicity independently. Never include private media or access tokens in issues. Use private vulnerability reporting if available.
